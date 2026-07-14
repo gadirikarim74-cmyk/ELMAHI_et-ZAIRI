@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مؤسسة بلماحي وزاير للتكوين - التخصصات</title>
+    <!-- خطوط جوجل وبرنامج الأيقونات -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #1a365d;
+            --secondary-color: #dd6b20;
+            --accent-color: #319795;
+            --light-bg: #f7fafc;
+            --text-dark: #2d3748;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* خلفية المدرسة التفاعلية مع الرسوم المتحركة */
+        .hero {
+            position: relative;
+            min-height: 80vh;
+            background: linear-gradient(135deg, rgba(26, 54, 93, 0.95), rgba(49, 151, 149, 0.9)), 
+                        url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 2rem;
+            overflow: hidden;
+        }
+
+        /* تأثير جزيئات عائمة في الخلفية */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 8%, transparent 8%);
+            background-size: 30px 30px;
+            animation: floatingBg 20s linear infinite;
+        }
+
+        @keyframes floatingBg {
+            0% { background-position: 0 0; }
+            100% { background-position: 500px 500px; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        h1 {
+            font-size: 3.2rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 4px 10px rgba(0,0,0,0.3);
+        }
+
+        h1 span {
+            color: #ecc94b;
+        }
+
+        .hero-p {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+        }
+
+        /* الأزرار التفاعلية */
+        .btn-container {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(221, 107, 32, 0.4);
+            background-color: #f6ad55;
+        }
+
+        .btn-secondary {
+            background-color: #319795;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(49, 151, 149, 0.4);
+            background-color: #4db8b6;
+        }
+
+        /* قسم التخصصات */
+        .specialties {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary-color);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        /* كروت التخصصات مع الأنيمايشن */
+        .card {
+            background: white;
+            padding: 2.5rem 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            border-top: 5px solid transparent;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+            border-top-color: var(--accent-color);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover .card-icon {
+            transform: rotateY(360deg);
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .card p {
+            color: #718096;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        /* شريط الأسعار التنافسية */
+        .pricing-banner {
+            background: linear-gradient(90deg, var(--secondary-color), #dd6b20);
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+            font-size: 1.8rem;
+            font-weight: bold;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.1);
+            animation: pulse 2s infinite;
+        }
+
+        /* تذييل الصفحة / معلومات الاتصال */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 950px;
+            margin: 0 auto;
+        }
+
+        /* حاوية وسائل الاتصال */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin: 2.5rem 0;
+            text-align: right;
+        }
+
+        .contact-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .contact-item h4 {
+            color: #ecc94b;
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-link {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+            display: inline-block;
+        }
+
+        .contact-link:hover {
+            color: #ecc94b;
+        }
+
+        .phone-style {
+            direction: ltr;
+            display: inline-block;
+        }
+
+        /* شبكات التواصل الاجتماعي */
+        .social-container {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.3rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon.instagram:hover {
+            background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%,#d6249f 60%,#285AEB 90%);
+            transform: scale(1.1);
+        }
+
+        .social-icon.facebook:hover {
+            background: #1877f2;
+            transform: scale(1.1);
+        }
+
+        .social-icon.tiktok:hover {
+            background: #000000;
+            box-shadow: 0 0 10px #ff007f, 0 0 10px #00f2fe;
+            transform: scale(1.1);
+        }
+
+        /* تأثيرات الحركة (Animations) */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        /* التوافق مع الهواتف الذكية */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            .hero-p { font-size: 1.1rem; }
+            .btn { width: 100%; justify-content: center; }
+            .contact-grid { text-align: center; }
+            .contact-item h4 { justify-content: center; }
+            .social-container { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الواجهة الرئيسية (Hero Section) -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>مؤسسة بلماحي وزاير <span>للتكوين</span></h1>
+            <p class="hero-p">مستقبلك المهني يبدأ هنا! برامج تدريبية وتخصصات عصرية تؤهلك مباشرة لسوق العمل</p>
+            
+            <div class="btn-container">
+                <!-- رابط تواصل / تسجيل -->
+                <a href="https://forms.gle/Zf7hMgV5i2fDMgXJ7" target="_blank" class="btn btn-primary">
+                    <i class="fa-solid fa-paper-plane"></i> تواصل معنا وسجل الآن
+                </a>
+                <!-- رابط الدراسة أونلاين عبر Google Meet -->
+                <a href="https://meet.google.com/unh-uxsu-fhf" target="_blank" class="btn btn-secondary">
+                    <i class="fa-solid fa-video"></i> قاعة الدراسة أونلاين المباشرة
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم التخصصات (Specialties) -->
+    <section class="specialties">
+        <h2 class="section-title">دليل تخصصاتنا المتميزة</h2>
+        <div class="grid">
+            
+            <!-- تخصص 1 -->
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-display"></i></div>
+                <div>
+                    <h3>الإعلام الآلي والسكرتارية التنفيذية وإدارة الأعمال</h3>
+                    <p>مزيج قوي يمنحك مهارات إدارة المكاتب باحترافية وتسيير الشركات تقنياً ورقياً.</p>
+                </div>
+            </div>
+
+            <!-- تخصص 2 -->
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-child-reaching"></i></div>
+                <div>
+                    <h3>مربية أطفال ومسيرة روضة</h3>
+                    <p>تأهيل شامل لرعاية الأطفال وتأسيس وتسيير رياض الأطفال بأسس علمية وتربوية حديثة.</p>
+                </div>
+            </div>
+
+            <!-- تخصص 3 -->
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-scissors"></i></div>
+                <div>
+                    <h3>خياطة وتفصيل</h3>
+                    <p>تعلم فنون تصميم الأزياء، القص، والتفصيل خطوة بخطوة من الصفر حتى الاحتراف.</p>
+                </div>
+            </div>
+
+            <!-- تخصص 4 -->
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-sparkles"></i></div>
+                <div>
+                    <h3>حلاقة وتجميل</h3>
+                    <p>احترفي تقنيات تصفيف الشعر الحديثة، المكياج، والعناية بالبشرة بأحدث الصيحات.</p>
+                </div>
+            </div>
+
+            <!-- تخصص 5 -->
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+                <div>
+                    <h3>دورات الشبه طبي</h3>
+                    <p>مساعد طبيب، مساعد تمريض، مساعد مخبري، سكرتارية طبية، وإسعافات أولية لولوج القطاع الصحي بثقة.</p>
+                </div>
+            </div>
+
+            <!-- تخصص 6 -->
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-prescription-bottle-medical"></i></div>
+                <div>
+                    <h3>بائع صيدلي</h3>
+                    <p>تعلم تصنيف الأدوية، تسيير المخزون الصيدلاني، والتعامل المهني مع الوصفات الطبية.</p>
+                </div>
+            </div>
+
+            <!-- تخصص 7 -->
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-id-card-clip"></i></div>
+                <div>
+                    <h3>حلاقة رجال</h3>
+                    <p>فن قص وتصفيف الشعر الرجالي والعناية بالمظهر بأسلوب عصري وكلاسيكي.</p>
+                </div>
+            </div>
+
+            <!-- تخصص 8 -->
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-shirt"></i></div>
+                <div>
+                    <h3>خياطة رجال</h3>
+                    <p>تخصص دقيق لتعلم خياطة وتصميم الملابس الرجالية والبدلات الكلاسيكية والتقليدية.</p>
+                </div>
+            </div>
+
+            <!-- تخصص 9 -->
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-plane"></i></div>
+                <div>
+                    <h3>وكيل سياحة وأسفار</h3>
+                    <p>أتقن حجز التذاكر وتسيير الرحلات والتخطيط السياحي والتعامل مع برمجيات الحجز العالمية.</p>
+                </div>
+            </div>
+
+            <!-- تخصص 10 -->
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-hotel"></i></div>
+                <div>
+                    <h3>فندقة وسياحة</h3>
+                    <p>تطوير مهارات الاستقبال والإشراف الفندقي وإدارة الخدمات السياحية والضيافة الراقية.</p>
+                </div>
+            </div>
+
+            <!-- تخصص 11 -->
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-utensils"></i></div>
+                <div>
+                    <h3>طبخ، حلويات وباتيسري</h3>
+                    <p>احترف تحضير أشهى الأطباق والحلويات الشرقية والغربية على أيدي خبراء الطبخ.</p>
+                </div>
+            </div>
+
+            <!-- تخصص 12 -->
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-couch"></i></div>
+                <div>
+                    <h3>ديكور وتصميم داخلي</h3>
+                    <p>تعلم كيفية تنسيق المساحات والألوان وتصميم البيئات الداخلية بلمسات فنية أنيقة.</p>
+                </div>
+            </div>
+
+            <!-- تخصص 13 -->
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+                <div>
+                    <h3>ورشات تدريبية</h3>
+                    <p>مجموعة من الورشات التطبيقية المركزة والسريعة لتحديث مهاراتك بشكل مستمر ومباشر.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- شريط الأسعار التنافسية -->
+    <div class="pricing-banner">
+        <i class="fa-solid fa-tags"></i> كل هذه التخصصات المتميزة متوفرة لكم بأفضل الأسعار التنافسية!
+    </div>
+
+    <!-- تذييل الصفحة وجهات الاتصال -->
+    <footer>
+        <div class="footer-content">
+            <h2>اتصل بنا وسجل الآن</h2>
+            <p style="margin-top: 0.5rem; opacity: 0.8;">معلومات الاتصال الرسمية ومقرات التدريب التابعة للمؤسسة</p>
+            
+            <div class="contact-grid">
+                <!-- مقر تلمسان -->
+                <div class="contact-item">
+                    <h4><i class="fa-solid fa-location-dot"></i> المقر الرئيسي (تلمسان)</h4>
+                    <p>باب سيدي بومدين، تلمسان</p>
+                </div>
+
+                <!-- مقر أولاد ميمون -->
+                <div class="contact-item">
+                    <h4><i class="fa-solid fa-train-subway"></i> فرع أولاد ميمون</h4>
+                    <p>بجانب محطة القطار، أولاد ميمون</p>
+                </div>
+
+                <!-- الهاتف والبريد الإلكتروني -->
+                <div class="contact-item">
+                    <h4><i class="fa-solid fa-address-book"></i> معلومات التواصل</h4>
+                    <p>هاتف: <a href="tel:+213658098776" class="contact-link phone-style">+213 658 09 87 76</a></p>
+                    <p style="margin-top: 0.5rem;">إيميل: <a href="mailto:schoolbelmahizair@gmail.com" class="contact-link">schoolbelmahizair@gmail.com</a></p>
+                </div>
+
+                <!-- شبكات التواصل الاجتماعي -->
+                <div class="contact-item">
+                    <h4><i class="fa-solid fa-share-nodes"></i> تابعنا على المنصات</h4>
+                    <p>يسعدنا انضمامكم لصفحاتنا الرسمية:</p>
+                    <div class="social-container">
+                        <!-- رابط التيك توك -->
+                        <a href="https://www.tiktok.com/@belmahi.zair.school?_r=1&_t=ZS-981ktTGIBYS" target="_blank" class="social-icon tiktok" title="تابعنا على تيك توك">
+                            <i class="fa-brands fa-tiktok"></i>
+                        </a>
+                        <!-- رابط الإنستقرام -->
+                        <a href="https://www.instagram.com/school_belmahi_zair?igsh=M3NtZzZ6cDVvdnRz" target="_blank" class="social-icon instagram" title="تابعنا على إنستقرام">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <!-- رابط الفيسبوك المحدث -->
+                        <a href="https://www.facebook.com/share/1XuPRiAWr3/" target="_blank" class="social-icon facebook" title="تابعنا على فيسبوك">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <p style="margin-top: 2rem; font-size: 0.9rem; opacity: 0.6;">&copy; 2026 جميع الحقوق محفوظة لمؤسسة بلماحي وزاير للتكوين.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
